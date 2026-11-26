@@ -5,6 +5,13 @@
 
 STATE_FILE="${XDG_RUNTIME_DIR:-/tmp}/display-mode-state"
 INTERNAL_DISPLAY="eDP-1"  # Common internal display name, adjust if needed
+MIRROR_APP_ID="at.yrlf.wl_mirror"
+
+# Sway can't clone outputs, so mirror mode shows the internal display inside a
+# fullscreen wl-mirror window on the external one.
+stop_mirror() {
+    pkill -x wl-mirror 2>/dev/null
+}
 
 # Get current state (default to internal-only)
 get_current_state() {
@@ -45,6 +52,7 @@ has_external() {
 # Set internal only mode
 set_internal_only() {
     # Enable internal display
+    stop_mirror
     swaymsg output "$INTERNAL_DISPLAY" enable
     
     # Disable all external displays
@@ -58,6 +66,7 @@ set_internal_only() {
 
 # Set external only mode
 set_external_only() {
+    stop_mirror
     # Disable internal display
     swaymsg output "$INTERNAL_DISPLAY" disable
     
@@ -72,6 +81,13 @@ set_external_only() {
 
 # Set mirror mode
 set_mirror() {
+    if ! command -v wl-mirror >/dev/null; then
+        notify-send -t 3000 "Display Mode" "Mirror needs wl-mirror (rpm-ostree install wl-mirror)"
+        # Skip mirror so the next press goes back to internal-only
+        save_state "mirror"
+        return 1
+    fi
+
     # Get the first external display
     local external
     external=$(get_external_outputs | head -n1)
@@ -84,14 +100,16 @@ set_mirror() {
     # Enable both displays
     swaymsg output "$INTERNAL_DISPLAY" enable
     swaymsg output "$external" enable
-    
-    # Get internal display resolution
-    local internal_res
-    internal_res=$(swaymsg -t get_outputs | jq -r ".[] | select(.name == \"$INTERNAL_DISPLAY\") | .current_mode | \"\(.width)x\(.height)\"")
-    
-    # Mirror: position both at 0,0 (overlapping)
-    swaymsg output "$INTERNAL_DISPLAY" pos 0 0
-    swaymsg output "$external" pos 0 0
+
+    # Show the internal display on the external one
+    stop_mirror
+    wl-mirror "$INTERNAL_DISPLAY" >/dev/null 2>&1 &
+    disown
+    for _ in $(seq 30); do
+        swaymsg -t get_tree | jq -e "[.. | objects | select(.app_id? == \"$MIRROR_APP_ID\")] | length > 0" >/dev/null && break
+        sleep 0.1
+    done
+    swaymsg "[app_id=\"$MIRROR_APP_ID\"] move container to output \"$external\", focus, fullscreen enable" >/dev/null
     
     save_state "mirror"
     notify-send -t 2000 "Display Mode" "Mirror"

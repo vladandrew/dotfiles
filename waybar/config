@@ -5,7 +5,7 @@
     "spacing": 0,
     "modules-left": ["sway/workspaces","sway/mode"],
     "modules-center": ["custom/clock"],
-    "modules-right": ["pulseaudio", "custom/battery", "tray"],
+    "modules-right": ["pulseaudio", "battery", "power-profiles-daemon", "tray"],
 
     "sway/workspaces": {
         "disable-scroll": true,
@@ -31,21 +31,25 @@
         "format": "<span color='#afa193'><b>vol:</b></span> {volume}%"
     },
     
-    "custom/battery": {
-        "exec": "~/.config/waybar/battery-with-profile.sh",
-        "return-type": "json",
-        "interval": 20,
-        "format": "<span color='#252525'> / </span><span color='#afa193'><b>bat:</b></span> {}",
-        "on-click": "~/.config/waybar/select-power-profile.sh"
-    },
 
     "battery": {
         "format": "<span color='#252525'> / </span><span color='#afa193'><b>bat:</b></span> {capacity}%",
         "format-charging": "<span color='#252525'> / </span><span color='#afa193'><b>ac:</b></span> {capacity}%",
         "tooltip": true,
-        "tooltip-format": "Power Profile: {capacity}%\n$(~/.config/waybar/get-power-profile.sh)",
-        "interval": 20,
-        "on-click": "~/.config/waybar/toggle-power-profile.sh"
+        "tooltip-format": "{timeTo}",
+        "interval": 20
+    },
+
+    // Built-in module, talks to tuned-ppd; click cycles the profiles
+    "power-profiles-daemon": {
+        "format": " {icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "format-icons": {
+            "default": "?",
+            "performance": "perf",
+            "balanced": "std",
+            "power-saver": "save"
+        }
     },
 
     

@@ -1,4 +1,3 @@
-include /etc/sway/config.d/*
 include ~/.config/sway/settings
 
 set $script_dir ~/.config/sway
@@ -17,6 +16,8 @@ exec_always {
 
     flatpak override --user --env=GTK_THEME=$gtk_theme
     flatpak override --user --env=ICON_THEME=$icon_theme
+    # themes/icons/fonts live in ~/.local/share, let flatpaks read them
+    flatpak override --user --filesystem=xdg-data/themes:ro --filesystem=xdg-data/icons:ro --filesystem=xdg-data/fonts:ro
 }
 
 seat seat0 xcursor_theme $cursor_theme $cursor_size
@@ -38,6 +39,12 @@ set $term alacritty
 set $rofi_cmd rofi \
         -terminal '$term'
 set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
+
+# Fedora defaults (volume/brightness/media keys, polkit agent, xdg autostart, ...).
+# Same include as /etc/sway/config; must come after $mod is set.
+# A file in ~/.config/sway/config.d/ with the same name overrides the system one
+# (90-bar.conf and 90-swayidle.conf are emptied there, we define our own below).
+include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'
 
 ### Output configuration
 
@@ -233,8 +240,6 @@ bar {
     }
 }
 
-}
-
 # WINDOW COLORS
 # class                 border  backgr. text    indicator child_border
 client.focused          $accent $bg     $fg     $accent   $accent
@@ -248,14 +253,7 @@ client.background       $bg
 
 # UTILITIES/ACTION KEYBINDINGS
 
-# Special keys to adjust volume via PulseAudio
-bindsym --locked XF86AudioMute exec pactl set-sink-mute \@DEFAULT_SINK@ toggle
-bindsym --locked XF86AudioLowerVolume exec $script_dir/volume-decrease
-bindsym --locked XF86AudioRaiseVolume exec $script_dir/volume-increase
-
-# Special keys to adjust brightness via brightnessctl
-bindsym --locked XF86MonBrightnessDown exec $script_dir/brightness-decrease
-bindsym --locked XF86MonBrightnessUp exec $script_dir/brightness-increase
+# Volume and brightness keys come from Fedora's 60-bindings-*.conf
 
 # Special key to take a screenshot with grim
 bindsym Print exec $script_dir/screenshot-menu
@@ -263,13 +261,11 @@ bindsym Print exec $script_dir/screenshot-menu
 # Display mode switching (internal only -> external only -> mirror)
 bindsym $mod+p exec $script_dir/display-mode-switch
 
-# Show keybindings help panel
-bindsym $mod+Shift+slash exec $script_dir/keybindings-help
+# Show keybindings help panel (script not in repo yet)
+#bindsym $mod+Shift+slash exec $script_dir/keybindings-help
 
 # AUTOSTART
 exec_always {
-    #pidof kanshi || kanshi
     pidof dunst || dunst
     pidof wlsunset || wlsunset
-    pidof nm-applet || nm-applet
 }

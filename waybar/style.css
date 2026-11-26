@@ -22,6 +22,7 @@ window#waybar {
 #language,
 #pulseaudio,
 #battery,
+#power-profiles-daemon,
 #backlight,
 #custom-clock {
     font-family: "JetBrainsMono Nerd Font";

@@ -1,0 +1,6 @@
+# fish: machine-local universal variables
+fish/fish_variables
+# fish: plugin files installed by fisher (restore with `fisher update`, list is in fish/fish_plugins)
+fish/functions/
+fish/conf.d/
+fish/completions/

@@ -116,7 +116,7 @@ typeset -A menu
 menu=(
   [reboot]="systemctl reboot"
   [shutdown]="systemctl poweroff"
-  [lock]="/usr/local/bin/lock"
+  [lock]="$HOME/.config/sway/lock"
   [cancel]=""
 )
 menu_nrows=${#menu[@]}
@@ -130,10 +130,10 @@ rofi_colors=""
 
 function prepare_launcher() {
   if [[ "$1" == "rofi" ]]; then
-    rofi_colors=(-bc "${BORDER_COLOR}" -bg "${BG_COLOR}" -fg "${FG_COLOR}" \
-        -hlfg "${HLFG_COLOR}" -hlbg "${HLBG_COLOR}")
+    # rofi >= 1.7 dropped -bc/-bg/-fg/-hlfg/-hlbg; colors come from the rofi theme
+    rofi_colors=()
     launcher_exe="rofi"
-    launcher_options=(-dmenu -i -lines "${menu_nrows}" -p "${ROFI_TEXT}" \
+    launcher_options=(-dmenu -i -l "${menu_nrows}" -p "${ROFI_TEXT}" \
         "${rofi_colors[@]}" "${ROFI_OPTIONS[@]}")
   elif [[ "$1" == "zenity" ]]; then
     launcher_exe="zenity"
@@ -159,7 +159,7 @@ selection="$(printf '%s\n' "${!menu[@]}" | sort | "${launcher[@]}")"
 
 function ask_confirmation() {
   if [ "${launcher_exe}" == "rofi" ]; then
-    confirmed=$(echo -e "Yes\nNo" | rofi -dmenu -i -lines 2 -p "${selection}?" \
+    confirmed=$(echo -e "Yes\nNo" | rofi -dmenu -i -l 2 -p "${selection}?" \
       "${rofi_colors[@]}" "${ROFI_OPTIONS[@]}")
     [ "${confirmed}" == "Yes" ] && confirmed=0
   elif [ "${launcher_exe}" == "zenity" ]; then
