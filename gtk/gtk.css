@@ -1,0 +1,25 @@
+/* Palette overrides for adw-gtk3 (GTK3) and libadwaita (GTK4).
+ * Linked to ~/.config/gtk-3.0/gtk.css and ~/.config/gtk-4.0/gtk.css.
+ * Shared palette: bg #101010  bg-alt #252525  fg #f6f1ea  accent #afa193
+ */
+
+@define-color accent_bg_color #afa193;
+@define-color accent_color #c9bcae;
+@define-color accent_fg_color #101010;
+
+@define-color window_bg_color #161616;
+@define-color window_fg_color #f6f1ea;
+@define-color view_bg_color #101010;
+@define-color view_fg_color #f6f1ea;
+@define-color headerbar_bg_color #161616;
+@define-color headerbar_fg_color #f6f1ea;
+@define-color headerbar_backdrop_color #161616;
+@define-color sidebar_bg_color #161616;
+@define-color sidebar_fg_color #f6f1ea;
+@define-color sidebar_backdrop_color #161616;
+@define-color popover_bg_color #1e1e1e;
+@define-color popover_fg_color #f6f1ea;
+@define-color dialog_bg_color #1e1e1e;
+@define-color dialog_fg_color #f6f1ea;
+@define-color card_bg_color rgba(255, 255, 255, 0.05);
+@define-color card_fg_color #f6f1ea;

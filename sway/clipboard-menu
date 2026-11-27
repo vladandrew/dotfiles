@@ -1,0 +1,11 @@
+#!/bin/bash
+# Clipboard history picker (cliphist + rofi). Enter copies the chosen entry back
+# to the clipboard; paste it as usual afterwards.
+
+command -v cliphist >/dev/null || { notify-send -t 3000 "Clipboard" "cliphist is not installed (install.sh --assets)"; exit 1; }
+
+choice=$(cliphist list | rofi -dmenu -i -p "clipboard: " -display-columns 2 -l 12 \
+    -theme-str 'window { width: 700px; }') || exit 0
+[[ -z "$choice" ]] && exit 0
+
+printf '%s' "$choice" | cliphist decode | wl-copy

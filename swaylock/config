@@ -1,0 +1,39 @@
+# Lock screen: wallpaper with a ring in the shared palette
+#   bg #101010  bg-alt #252525  fg #f6f1ea  accent #afa193
+image=~/.local/share/wallpapers/wallpaper.jpg
+scaling=fill
+color=101010
+
+font=JetBrainsMono Nerd Font
+font-size=22
+indicator-radius=90
+indicator-thickness=8
+indicator-idle-visible
+ignore-empty-password
+show-failed-attempts
+
+# ring
+ring-color=252525
+ring-clear-color=d9b36c
+ring-ver-color=afa193
+ring-wrong-color=d0655a
+key-hl-color=afa193
+bs-hl-color=d0655a
+separator-color=00000000
+line-color=00000000
+line-clear-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+
+# inside of the ring
+inside-color=101010cc
+inside-clear-color=101010cc
+inside-ver-color=101010cc
+inside-wrong-color=101010cc
+
+# text
+text-color=f6f1ea
+text-clear-color=d9b36c
+text-ver-color=afa193
+text-wrong-color=d0655a
+text-caps-lock-color=d9b36c

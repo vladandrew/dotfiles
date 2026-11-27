@@ -1,0 +1,15 @@
+#!/bin/bash
+# Dropdown terminal: one key shows/hides a terminal that slides over the
+# current workspace (kept in sway's scratchpad, so its session stays alive).
+
+id=dropdown
+
+if ! swaymsg -t get_tree | jq -e ".. | objects | select(.app_id? == \"$id\")" >/dev/null; then
+    # first use: start it; the for_window rule in sway/config places it
+    exec alacritty --class "$id"
+fi
+
+swaymsg "[app_id=\"$id\"] scratchpad show" >/dev/null
+# when it has just been shown, pin it under the bar at full width
+swaymsg "[app_id=\"$id\" workspace=__focused__] resize set width 100 ppt height 45 ppt, move position 0 30" >/dev/null 2>&1
+exit 0

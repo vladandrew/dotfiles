@@ -1,7 +1,7 @@
 {
     "layer": "bottom",
     "position": "top",
-    "height": 40,
+    "height": 30,
     "spacing": 0,
     "modules-left": ["sway/workspaces","sway/mode"],
     "modules-center": ["custom/clock"],
@@ -9,12 +9,7 @@
 
     "sway/workspaces": {
         "disable-scroll": true,
-        "format": "{icon}{name}",
-        "format-icons": {
-            "default": " ",
-            "urgent": "!",
-            "focused": "*"
-        }
+        "format": "{name}"
     },
 
     "sway/mode": {
@@ -24,7 +19,7 @@
     "custom/clock": {
         "format": "<span color='#252525'>[ </span>{text}<span color='#252525'> ]</span>",
         "exec": "date +'%H:%M %A, %b %d' | awk '{print tolower($0)}'",
-        "interval": 3
+        "interval": 30
     },
 
     "pulseaudio": {
@@ -33,6 +28,7 @@
     
 
     "battery": {
+        "states": { "warning": 20, "critical": 10 },
         "format": "<span color='#252525'> / </span><span color='#afa193'><b>bat:</b></span> {capacity}%",
         "format-charging": "<span color='#252525'> / </span><span color='#afa193'><b>ac:</b></span> {capacity}%",
         "tooltip": true,
@@ -42,7 +38,7 @@
 
     // Built-in module, talks to tuned-ppd; click cycles the profiles
     "power-profiles-daemon": {
-        "format": " {icon}",
+        "format": "<span color='#252525'> / </span><span color='#afa193'><b>pwr:</b></span> {icon}",
         "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
         "format-icons": {
             "default": "?",
@@ -54,7 +50,7 @@
 
     
     "tray": {
-        "icon-size": 25,
+        "icon-size": 18,
         "spacing": 7,
         "tooltip": false
     }

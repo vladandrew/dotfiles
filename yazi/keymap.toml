@@ -1,0 +1,6 @@
+# Enter behaves like a file manager: go into folders, open files.
+# (yazi's default Enter "opens" a folder, which hands it to the editor)
+[[mgr.prepend_keymap]]
+on = "<Enter>"
+run = "plugin smart-enter"
+desc = "Enter the folder, or open the file"

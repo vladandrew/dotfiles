@@ -1,0 +1,18 @@
+# Linked to ~/.config/git/config; your name and email stay in ~/.gitconfig.
+
+[core]
+	# delta for diffs when it is installed, plain less otherwise
+	pager = command -v delta >/dev/null && delta || less -FRX
+	editor = nvim
+
+[delta]
+	navigate = true
+	dark = true
+	line-numbers = true
+	hyperlinks = false
+
+[merge]
+	conflictStyle = zdiff3
+
+[diff]
+	colorMoved = default

@@ -1,0 +1,113 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+# Two compact lines, no blank line between prompts.
+# Palette shared with sway/waybar/rofi/dunst/alacritty.
+add_newline = false
+palette = "dots"
+command_timeout = 800
+
+[palettes.dots]
+accent = "#afa193"
+fg = "#f6f1ea"
+dim = "#6b655e"
+red = "#d0655a"
+green = "#9aa97c"
+yellow = "#d9b36c"
+blue = "#7f9bb3"
+magenta = "#b08aa5"
+
+[character]
+success_symbol = "[❯](bold accent)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[❮](bold green)"
+
+[directory]
+style = "bold accent"
+truncation_length = 4
+truncate_to_repo = true
+read_only = " ro"
+read_only_style = "red"
+
+[git_branch]
+symbol = " "
+style = "magenta"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "yellow"
+format = '([\[$all_status$ahead_behind\]]($style) )'
+
+[git_state]
+style = "yellow"
+
+[cmd_duration]
+min_time = 3000
+style = "dim"
+format = "[$duration]($style) "
+
+[hostname]
+ssh_only = true
+style = "blue"
+format = "[@$hostname]($style) "
+
+[username]
+style_user = "blue"
+format = "[$user]($style)"
+
+# shown inside toolbox / distrobox
+[container]
+symbol = "⬢"
+style = "blue"
+format = "[$symbol $name]($style) "
+
+[status]
+disabled = false
+style = "red"
+format = "[$status]($style) "
+
+# language versions: keep them, but quiet
+[python]
+symbol = "py "
+style = "dim"
+format = '[$symbol$version( \($virtualenv\))]($style) '
+
+[rust]
+symbol = "rs "
+style = "dim"
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = "go "
+style = "dim"
+format = "[$symbol$version]($style) "
+
+[nodejs]
+symbol = "node "
+style = "dim"
+format = "[$symbol$version]($style) "
+
+[c]
+symbol = "c "
+style = "dim"
+format = "[$symbol$version]($style) "
+
+[lua]
+symbol = "lua "
+style = "dim"
+format = "[$symbol$version]($style) "
+
+# noise: cloud accounts and package versions don't belong in the prompt
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[azure]
+disabled = true
+
+[package]
+disabled = true
+
+[battery]
+disabled = true

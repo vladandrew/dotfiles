@@ -1,3 +1,4 @@
 #!/bin/bash
 
-pidof swaylock || swaylock &
+# -f: return once the screen is actually locked, so suspend waits for it
+pidof swaylock >/dev/null || swaylock -f

@@ -1,0 +1,16 @@
+#!/bin/bash
+# Idle handling, started from sway config.
+#   410s  screen off
+#   420s  lock
+#   900s  suspend, only when running on battery
+#   lock before any suspend (lid close included)
+
+dir=~/.config/sway
+
+pkill -xu "$USER" swayidle
+
+exec swayidle -w \
+    timeout 410 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
+    timeout 420 "$dir/lock" \
+    timeout 900 "$dir/suspend-on-battery" \
+    before-sleep "$dir/lock"

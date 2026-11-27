@@ -1,0 +1,8 @@
+#!/bin/bash
+# Suspend only when no AC adapter is connected.
+
+for f in /sys/class/power_supply/*/online; do
+    [[ -r "$f" && "$(cat "$f")" == 1 ]] && exit 0
+done
+
+systemctl suspend

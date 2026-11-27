@@ -1,0 +1,61 @@
+#!/bin/bash
+# Low battery notifications. Started from sway config; checks once a minute.
+#   battery-alert          run the watcher
+#   battery-alert --test   show both notifications once
+
+LOW=20
+CRITICAL=10
+BAT=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -n1)
+[[ -z "$BAT" ]] && exit 0
+
+time_left() {
+    local now power
+    now=$(cat "$BAT/energy_now" 2>/dev/null) power=$(cat "$BAT/power_now" 2>/dev/null)
+    [[ -z "$now" || -z "$power" || "$power" -le 0 ]] && return
+    local mins=$(( now * 60 / power ))
+    if (( mins >= 60 )); then
+        printf ' · about %dh %02dm left' $(( mins / 60 )) $(( mins % 60 ))
+    else
+        printf ' · about %d min left' "$mins"
+    fi
+}
+
+notify() { # level capacity
+    local cap=$2
+    if [[ $1 == critical ]]; then
+        notify-send -a battery-alert -u critical -i battery-caution \
+            -h string:x-canonical-private-synchronous:battery \
+            -h int:value:"$cap" -h string:frcolor:#c0392b -h string:hlcolor:#c0392b \
+            "Battery critical" "${cap}% remaining$(time_left)\nPlug in now."
+    else
+        notify-send -a battery-alert -u normal -t 15000 -i battery-low \
+            -h string:x-canonical-private-synchronous:battery \
+            -h int:value:"$cap" \
+            "Battery low" "${cap}% remaining$(time_left)"
+    fi
+}
+
+if [[ $1 == --test ]]; then
+    notify low "$LOW"; sleep 3; notify critical "$CRITICAL"
+    exit 0
+fi
+
+# only one watcher per session
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/battery-alert.lock"
+flock -n 9 || exit 0
+
+last=none   # none -> low -> critical; reset when charging or back above LOW
+while true; do
+    cap=$(cat "$BAT/capacity")
+    status=$(cat "$BAT/status")
+    if [[ $status != Discharging ]] || (( cap > LOW )); then
+        # close a critical alert once the charger is in
+        [[ $last == critical && $status != Discharging ]] && dunstctl close-all 2>/dev/null
+        last=none
+    elif (( cap <= CRITICAL )); then
+        [[ $last != critical ]] && notify critical "$cap" && last=critical
+    elif [[ $last == none ]]; then
+        notify low "$cap" && last=low
+    fi
+    sleep 60
+done

@@ -123,7 +123,7 @@
 
     ### Text ###
 
-    font = "JetBrains Mono Nerd Font 16"
+    font = "JetBrainsMono Nerd Font 13"
 
     # The spacing between lines.  If the height is smaller than the
     # font height, it will get raised to the font height.
@@ -446,4 +446,12 @@
 #    appname = "some_volume_notifiers"
 #    set_stack_tag = "volume"
 #
+# Hide the volume popup sent by Fedora's /usr/libexec/sway/volume-helper
+# (waybar already shows the volume)
+[hide-volume-popup]
+    appname = "sway"
+    summary = "Volume:*"
+    skip_display = true
+    history_ignore = true
+
 # vim: ft=cfg

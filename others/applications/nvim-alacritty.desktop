@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Neovim (Alacritty)
+GenericName=Text Editor
+Comment=Edit text files in Neovim inside Alacritty
+Exec=alacritty -e nvim %F
+Icon=nvim
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/english;text/markdown;text/x-markdown;text/x-log;text/x-readme;text/csv;text/x-makefile;text/x-cmake;text/x-c;text/x-csrc;text/x-chdr;text/x-c++;text/x-c++src;text/x-c++hdr;text/x-java;text/x-python;text/x-python3;text/x-script.python;text/x-rust;text/rust;text/x-go;text/x-lua;text/x-ruby;text/x-perl;text/x-php;text/x-tcl;text/x-tex;text/x-pascal;text/x-moc;text/x-diff;text/x-patch;text/x-ini;text/x-systemd-unit;text/x-dockerfile;text/css;text/javascript;text/x-typescript;text/xml;text/x-shellscript;application/x-shellscript;application/x-fishscript;text/x-fish;application/json;application/x-yaml;application/yaml;text/yaml;text/x-yaml;application/toml;text/x-toml;application/xml;application/javascript;application/x-javascript;application/typescript;application/sql;application/x-zerosize;inode/x-empty;application/x-desktop;

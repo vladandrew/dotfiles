@@ -1,5 +1,67 @@
+# Palette shared with sway/waybar/rofi/dunst:
+#   bg #101010  bg-alt #252525  fg #f6f1ea  accent #afa193
+
+[window]
+padding = { x = 10, y = 8 }
+dynamic_padding = true
+
+[font]
+size = 13.0
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[cursor]
+style = { shape = "Block", blinking = "Off" }
+
+[colors.primary]
+background = "#101010"
+foreground = "#f6f1ea"
+
+[colors.cursor]
+text = "#101010"
+cursor = "#afa193"
+
+[colors.vi_mode_cursor]
+text = "#101010"
+cursor = "#e9c98a"
+
+[colors.selection]
+text = "#101010"
+background = "#afa193"
+
+[colors.search.matches]
+foreground = "#101010"
+background = "#afa193"
+
+[colors.search.focused_match]
+foreground = "#101010"
+background = "#e9c98a"
+
+[colors.normal]
+black = "#252525"
+red = "#d0655a"
+green = "#9aa97c"
+yellow = "#d9b36c"
+blue = "#7f9bb3"
+magenta = "#b08aa5"
+cyan = "#86b3a8"
+white = "#d8d2c8"
+
+[colors.bright]
+black = "#6b655e"
+red = "#e0796e"
+green = "#b2c191"
+yellow = "#e9c98a"
+blue = "#9bb5cc"
+magenta = "#c7a2bc"
+cyan = "#a0cabf"
+white = "#f6f1ea"
+
+# Alt+V toggles Vi mode (scrollback navigation); press again to leave
 [[keyboard.bindings]]
-key = "Space"
-mods = "Shift"
+key = "V"
+mods = "Alt"
 mode = "~Search"
 action = "ToggleViMode"
